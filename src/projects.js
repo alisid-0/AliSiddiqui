@@ -19,7 +19,7 @@ export const projects = [
     name: 'SAP integration APIs',
     where: 'Premier LogiTech',
     years: '2025 to 2026',
-    role: 'Sole developer',
+    role: 'Primary developer',
     stack: ['ASP.NET Core', '.NET services', 'SQL Server', 'mTLS', 'OAuth', 'NuGet', 'Azure'],
     intro:
       "ASP.NET Core APIs and .NET services that exchange purchase orders, advance ship notices, deliveries, and inventory movements with a Fortune 500 client's SAP system.",
@@ -38,7 +38,7 @@ export const projects = [
         'The client runs SAP and the warehouse runs Mantis WMS. Orders, shipments, and stock levels had to match in both systems.',
       ]],
       ['Work', [
-        'I developed the inbound APIs and the outbound .NET services. Data access, validation, and processing code was the same across the interfaces, so I moved it into NuGet packages and deployed them to Azure.',
+        'I developed most of the inbound APIs and the outbound inventory movement service. Data access, validation, and processing code was the same across the interfaces, so I moved it into NuGet packages and deployed them to Azure.',
       ]],
       ['Order changes', [
         'The client can add, change, or remove lines on a purchase order after sending it. The change process applies each update by line and in timestamp order, and archives the previous version of the order first.',
@@ -108,7 +108,7 @@ export const projects = [
     name: 'Kitting web app',
     where: 'Premier LogiTech',
     years: '2025 to 2026',
-    role: 'Sole developer',
+    role: 'Primary developer',
     stack: ['Blazor', 'ASP.NET Core', 'EF Core', 'SQL Server', 'VisualCron', 'PowerShell'],
     intro:
       "A Blazor web app that ran kitting, dekitting, and goods movements for the company's biggest client, a Fortune 500 company. Six production lines used it.",
@@ -127,13 +127,16 @@ export const projects = [
         'A kit combines a device, its components, and its packaging into one new inventory item. Both the WMS and the client\'s SAP system need a record of that change, down to the serial number.',
       ]],
       ['Work', [
-        'I built the web app, the database, and the pipeline behind it: the kitting and dekitting screens, the SQL Server procedures that turn completed kits into SAP goods movements, and the .NET services and VisualCron jobs that send them.',
+        'I started the project and was its primary developer, working with another developer who handled label printing. My work covers the kitting and dekitting workflow, kit packing, the database, the SQL Server procedures that turn completed kits into SAP goods movements, and the .NET services and VisualCron jobs that send them.',
       ]],
       ['Order processing', [
         'An order is only sent once every kit on it is staged. Orders are locked during processing so that two jobs cannot pick up the same one.',
       ]],
       ['Scanning', [
         'Operators scan the device and SIM card IDs at the line. The app checks the format of both before it saves the kit.',
+      ]],
+      ['Inventory adjustments', [
+        'Other screens handle manual goods movements and inventory adjustments by pallet, carton, or serial number.',
       ]],
     ],
   },
@@ -153,7 +156,7 @@ export const projects = [
       steps: [
         ['Setup', 'React app for new clients, items, and orders.'],
         ['Moves', 'Pallet and stock movements with RF guns.'],
-        ['Counts', 'Cycle counting and inventory reconciliation.'],
+        ['Counts', 'Physical inventory counting by location.'],
         ['Quality', 'Blazor app for sampling and inspecting units.'],
         ['Packing', 'Cartonization and ZPL label printing.'],
       ],
@@ -162,11 +165,89 @@ export const projects = [
       ['Client setup', [
         'A React app integrated with the WMS for setting up new clients and items, creating orders, and recording inventory movements.',
       ]],
-      ['Inventory and shipping', [
-        'Tools for cycle counting, inventory reconciliation, cartonization, and pallet and stock movements, with label printer and RF gun integrations.',
+      ['Pallet and carton tools', [
+        'Scanner-based tools for building pallets and master cartons, staging orders, splitting ranges of SIM cards, and moving a pallet with everything on it to a new location.',
+      ]],
+      ['Planning', [
+        'A dashboard for kitting and outbound orders, and a carrier appointment report with Excel export.',
+      ]],
+      ['Shipping', [
+        'Cartonization and ZPL label printing, with label printer and RF gun integrations.',
       ]],
       ['Documentation', [
         'I set up the company documentation vault in Obsidian and SharePoint, and wrote Claude skills that let employees search it through the Microsoft 365 connector.',
+      ]],
+    ],
+  },
+  {
+    slug: 'production-tracking',
+    floor: 'warehouse',
+    title: 'Production floor app',
+    name: 'Production floor app',
+    where: 'Premier LogiTech',
+    years: '2026',
+    role: 'Primary developer',
+    stack: ['React', 'TypeScript', 'ASP.NET Core', 'SQL Server', 'Mantine', 'IIS'],
+    intro:
+      'A React and ASP.NET Core app for asset tagging and kitting computers. Operators scan devices at their stations while supervisors follow progress live and review the work before it updates the WMS.',
+    diagram: {
+      label: 'How a work order moves through the app',
+      steps: [
+        ['Setup', 'A supervisor adds the work order and its picked devices are loaded.'],
+        ['Tagging', 'Operators scan each device and its asset tag.'],
+        ['Kitting', 'Units are packed into master cartons, then onto pallets.'],
+        ['Review', 'The supervisor sets the result for each device and submits.'],
+        ['WMS update', 'Good devices are updated in the WMS, one at a time.'],
+      ],
+    },
+    sections: [
+      ['Line stops', [
+        'When a line is frozen, the operator screen is blocked until a supervisor signs in and clears it. The app records who cleared it and when.',
+      ]],
+      ['Production metrics', [
+        'Supervisors see units per hour and units per labor hour. Headcount changes are saved with a time, so labor hours stay accurate when people join or leave a line.',
+      ]],
+      ['WMS updates', [
+        'A database check stops two supervisors from submitting at the same time. If some devices fail to update, they are grouped by reason and can be retried.',
+      ]],
+      ['Access', [
+        'Users sign in with their Windows accounts, with separate operator, supervisor, and administrator roles. The back end is covered by unit tests.',
+      ]],
+    ],
+  },
+  {
+    slug: 'inventory-count',
+    floor: 'warehouse',
+    title: 'Inventory counting app',
+    name: 'Inventory counting app',
+    where: 'Premier LogiTech',
+    years: '2026',
+    role: 'Sole developer',
+    stack: ['React', 'TypeScript', 'ASP.NET Core', 'SQL Server', 'Mantine', 'IIS'],
+    intro:
+      'A React and ASP.NET Core app for physical inventory counts. Counters work by location without seeing the system quantity, and supervisors resolve the differences.',
+    diagram: {
+      label: 'Example: locations during a count',
+      steps: [
+        ['Snapshot', 'A supervisor loads the WMS inventory file.'],
+        ['Blind count', 'The counter enters a quantity for the location.'],
+        ['Scan', 'If it does not match, the counter scans what is there.'],
+        ['Recount', 'A different person counts the location again.'],
+        ['Review', 'A supervisor resolves and closes the location.'],
+      ],
+    },
+    sections: [
+      ['Background', [
+        'I rebuilt an older browser-based counting tool as a full application with a database, user roles, and central reporting.',
+      ]],
+      ['Blind counts', [
+        'The inventory file is loaded and kept on the server. System quantities are never sent to a counter\'s device.',
+      ]],
+      ['Live updates', [
+        'Every laptop checks for changes every few seconds. One shared database read answers all of them, and only the locations that changed are sent, so adding laptops adds little load.',
+      ]],
+      ['Reporting', [
+        'The count is reconciled in SQL Server and exported to Excel as a final report and an SAP update file.',
       ]],
     ],
   },
@@ -177,29 +258,29 @@ export const projects = [
     name: 'Quality inspection app',
     where: 'Premier LogiTech',
     years: '2026',
-    role: 'Developer',
-    stack: ['Blazor', '.NET 10', 'EF Core', 'SQL Server', 'Active Directory', 'IIS'],
+    role: 'Primary developer',
+    stack: ['Blazor', '.NET 10', 'EF Core', 'SQL Server', 'Windows authentication', 'IIS'],
     intro:
       'A Blazor app that selects which units on a work order need inspection, records the results, and locks the work order when a unit fails. Built for a second Fortune 500 client.',
     diagram: {
       label: 'Example: a 50-unit order at a 40% inspection rate',
       steps: [
-        ['Work order', 'The first scan loads its orders and quantities from the WMS.'],
-        ['Selection', 'The app decides whether each scanned unit is inspected.'],
-        ['Inspection', 'Inspectors record a pass or a failure code.'],
+        ['Load', 'The app loads the devices picked for the work order.'],
+        ['Selection', 'Units are selected at random from every order.'],
+        ['Inspection', 'Every unit is scanned. Selected units get a pass or a failure code.'],
         ['Lock', 'A failure stops all scanning on the work order.'],
-        ['Release', 'A quality lead reviews it and unlocks the work order.'],
+        ['Release', 'A quality lead unlocks it, and the unit is inspected again.'],
       ],
     },
     sections: [
-      ['Background', [
-        'Inspecting every unit was not practical, so quality leads set a sampling rate. The inspected units had to be spread across the whole order.',
-      ]],
       ['Sampling', [
-        'The first order on each work order is inspected in full. The rest follow the configured rate. The rate is saved when a work order starts, so later changes only apply to new work orders.',
+        'Quality leads set the inspection rate. The app selects units at random within each order and rounds up, so every order has at least one inspection. The rate is saved with the work order, so later changes do not affect work already started.',
       ]],
-      ['Access', [
-        'Users sign in with their Active Directory accounts. Inspectors can scan and record results. Quality leads can also change the rate and unlock work orders.',
+      ['Failures', [
+        'A failure on any unit locks the work order at every station. Mismatched labels fail automatically, and operators can report a problem on a unit that was not selected.',
+      ]],
+      ['Progress', [
+        'An order is complete only when every unit has been scanned and any failed unit has passed a new inspection. Quality leads can see progress, locked work orders, and units not yet scanned.',
       ]],
     ],
   },

@@ -1,7 +1,7 @@
 import Belt from './Belt'
 import FloorPlan from './FloorPlan'
 import Lanes, { Steps } from './Lanes'
-import Sampling from './Sampling'
+import { Locations, Sampling } from './Sampling'
 import Signal from './Signal'
 import QueryPlan from './QueryPlan'
 
@@ -17,7 +17,9 @@ const pictures = {
   inspections: Signal,
   reports: QueryPlan,
   'quality-inspection': Sampling,
+  'inventory-count': Locations,
   'data-pipelines': StepList,
+  'production-tracking': StepList,
 }
 
 export default function Diagram({ project }) {

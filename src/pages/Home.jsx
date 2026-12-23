@@ -77,8 +77,10 @@ export default function Home() {
         <div className="wrap">
           <Lead x={p.kitting} />
           <Diagram project={p.kitting} />
+          <Lead x={p['production-tracking']} />
+          <Lead x={p['inventory-count']} />
+          <Diagram project={p['inventory-count']} />
           <Lead x={p['quality-inspection']} />
-          <Diagram project={p['quality-inspection']} />
           <Lead x={p['warehouse-tools']} />
           <Diagram project={p['warehouse-tools']} />
         </div>
