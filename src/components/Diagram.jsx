@@ -1,8 +1,13 @@
 import Belt from './Belt'
 import FloorPlan from './FloorPlan'
-import Lanes from './Lanes'
+import Lanes, { Steps } from './Lanes'
+import Sampling from './Sampling'
 import Signal from './Signal'
 import QueryPlan from './QueryPlan'
+
+function StepList({ label, steps }) {
+  return <figure className="steps"><figcaption>{label}</figcaption><Steps steps={steps} /></figure>
+}
 
 // Each project gets the picture that explains it.
 const pictures = {
@@ -11,6 +16,8 @@ const pictures = {
   'warehouse-tools': FloorPlan,
   inspections: Signal,
   reports: QueryPlan,
+  'quality-inspection': Sampling,
+  'data-pipelines': StepList,
 }
 
 export default function Diagram({ project }) {

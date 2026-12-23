@@ -101,6 +101,16 @@ h2 a:hover, h3 a:hover { text-decoration: underline; text-decoration-color: var(
 .levels a:hover strong, .levels a.on strong { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
 .levels a:focus-visible { outline-color: var(--ink); outline-offset: -8px; }
 
+/* Quality inspection: which units get checked */
+.sampling, .steps { margin-top: clamp(40px, 5vw, 68px); }
+.sampling > div { display: grid; grid-template-columns: repeat(25, 1fr); gap: 6px; }
+.sampling i { display: inline-block; aspect-ratio: 1; background: var(--white); box-shadow: inset 0 0 0 2px var(--ink); }
+.sampling .check { background: var(--ink); }
+.sampling p { display: flex; align-items: center; gap: 10px; margin: 18px 0 0; }
+.sampling p i { width: 18px; }
+.sampling p i + i, .sampling p i:nth-of-type(2) { margin-left: 16px; }
+.steps .tools { margin-top: 0; }
+
 /* Large screens: text and pictures grow together. --u is 1vw, capped at 22px. */
 :root { --u: min(1vw, 22px); }
 @media (min-width: 1700px) { html { font-size: 18px; } }
@@ -317,6 +327,7 @@ form p { margin: 0; min-height: 1.6em; font-weight: 600; }
   .opening { min-height: max(480px, 68vw); }
   .signal ol { grid-template-columns: 1fr 1fr; }
   .queries > div { grid-template-columns: 1fr; }
+  .sampling > div { grid-template-columns: repeat(10, 1fr); }
   .bays { grid-template-columns: 1fr; gap: 72px; }
   .bays article { border-right: 0; padding-right: 0; }
   .bays article:last-child { border-right: 0; }

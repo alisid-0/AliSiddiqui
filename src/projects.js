@@ -70,6 +70,38 @@ export const projects = [
     ],
   },
   {
+    slug: 'data-pipelines',
+    floor: 'systems',
+    title: 'Freight and device data pipelines',
+    name: 'Freight and device data pipelines',
+    where: 'Premier LogiTech',
+    years: '2025 to 2026',
+    role: 'Developer',
+    stack: ['T-SQL', 'SQL Server', 'PowerShell', 'VisualCron', 'JSON', 'XML'],
+    intro:
+      'Scheduled SQL Server and PowerShell jobs that send freight requests to an outside API and import device test results and firmware data.',
+    diagram: {
+      label: 'Device test result import',
+      steps: [
+        ['Collect', 'A scheduled job lists new XML files on a network share.'],
+        ['Filter', 'SQL Server removes files that were already imported.'],
+        ['Parse', 'PowerShell reads the device ID, model, time, and result.'],
+        ['Load', 'Each result is saved to SQL Server.'],
+      ],
+    },
+    sections: [
+      ['Freight requests', [
+        'Stored procedures collect shipment data into a set of related tables, build the JSON request, and log each API response with its status code.',
+      ]],
+      ['Device test results', [
+        'Radio frequency (RF) test stations write one XML file per device. The import reads each file and loads the result into SQL Server.',
+      ]],
+      ['Firmware data', [
+        'A similar job imports firmware flashing results from CSV files.',
+      ]],
+    ],
+  },
+  {
     slug: 'kitting',
     floor: 'warehouse',
     title: 'Kitting web app',
@@ -100,6 +132,9 @@ export const projects = [
       ['Order processing', [
         'An order is only sent once every kit on it is staged. Orders are locked during processing so that two jobs cannot pick up the same one.',
       ]],
+      ['Scanning', [
+        'Operators scan the device and SIM card IDs at the line. The app checks the format of both before it saves the kit.',
+      ]],
     ],
   },
   {
@@ -110,9 +145,9 @@ export const projects = [
     where: 'Premier LogiTech',
     years: '2025 to 2026',
     role: 'Developer',
-    stack: ['React', 'Blazor', 'ASP.NET Core', 'SQL Server', 'Active Directory', 'ZPL', 'Claude skills'],
+    stack: ['React', 'Blazor', 'ASP.NET Core', 'SQL Server', 'ZPL', 'Claude skills'],
     intro:
-      'Internal applications for client setup, inventory, quality inspection, cartonization, and label printing, integrated with the warehouse management system.',
+      'Internal applications for client setup, inventory, cartonization, and label printing, integrated with the warehouse management system.',
     diagram: {
       label: 'Where each tool is used (illustrative layout)',
       steps: [
@@ -127,14 +162,44 @@ export const projects = [
       ['Client setup', [
         'A React app integrated with the WMS for setting up new clients and items, creating orders, and recording inventory movements.',
       ]],
-      ['Quality inspection', [
-        'A Blazor app for a second Fortune 500 client. It includes Active Directory sign-in, configurable sampling rates, failure codes, and work order locking.',
-      ]],
       ['Inventory and shipping', [
         'Tools for cycle counting, inventory reconciliation, cartonization, and pallet and stock movements, with label printer and RF gun integrations.',
       ]],
       ['Documentation', [
         'I set up the company documentation vault in Obsidian and SharePoint, and wrote Claude skills that let employees search it through the Microsoft 365 connector.',
+      ]],
+    ],
+  },
+  {
+    slug: 'quality-inspection',
+    floor: 'warehouse',
+    title: 'Quality inspection app',
+    name: 'Quality inspection app',
+    where: 'Premier LogiTech',
+    years: '2026',
+    role: 'Developer',
+    stack: ['Blazor', '.NET 10', 'EF Core', 'SQL Server', 'Active Directory', 'IIS'],
+    intro:
+      'A Blazor app that selects which units on a work order need inspection, records the results, and locks the work order when a unit fails. Built for a second Fortune 500 client.',
+    diagram: {
+      label: 'Example: a 50-unit order at a 40% inspection rate',
+      steps: [
+        ['Work order', 'The first scan loads its orders and quantities from the WMS.'],
+        ['Selection', 'The app decides whether each scanned unit is inspected.'],
+        ['Inspection', 'Inspectors record a pass or a failure code.'],
+        ['Lock', 'A failure stops all scanning on the work order.'],
+        ['Release', 'A quality lead reviews it and unlocks the work order.'],
+      ],
+    },
+    sections: [
+      ['Background', [
+        'Inspecting every unit was not practical, so quality leads set a sampling rate. The inspected units had to be spread across the whole order.',
+      ]],
+      ['Sampling', [
+        'The first order on each work order is inspected in full. The rest follow the configured rate. The rate is saved when a work order starts, so later changes only apply to new work orders.',
+      ]],
+      ['Access', [
+        'Users sign in with their Active Directory accounts. Inspectors can scan and record results. Quality leads can also change the rate and unlock work orders.',
       ]],
     ],
   },

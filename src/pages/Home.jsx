@@ -68,6 +68,7 @@ export default function Home() {
           <Diagram project={p['partner-apis']} />
           <Lead x={p.reports} />
           <Diagram project={p.reports} />
+          <Lead x={p['data-pipelines']} />
         </div>
       </section>
 
@@ -76,6 +77,8 @@ export default function Home() {
         <div className="wrap">
           <Lead x={p.kitting} />
           <Diagram project={p.kitting} />
+          <Lead x={p['quality-inspection']} />
+          <Diagram project={p['quality-inspection']} />
           <Lead x={p['warehouse-tools']} />
           <Diagram project={p['warehouse-tools']} />
         </div>
