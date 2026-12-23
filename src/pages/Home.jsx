@@ -94,7 +94,7 @@ export default function Home() {
             <p>{p.inspections.intro}</p>
             <Link className="more" to={to(p.inspections)}>Read more<span className="sr"> about the inspection app</span></Link>
             <div className="phones">
-              {p.inspections.phones.map(([src, alt]) => <img key={src} className="phone" src={src} alt={alt} loading="lazy" width="640" height="1387" />)}
+              {p.inspections.phones.map(([src, alt]) => <img key={src} className="phone" src={src} alt={alt} width="640" height="1387" />)}
             </div>
           </article>
           <article>
@@ -102,7 +102,7 @@ export default function Home() {
             <p>{p.mobility.intro}</p>
             <Link className="more" to={to(p.mobility)}>Read more<span className="sr"> about the dealer platform</span></Link>
             <div className="stack">
-              {p.mobility.screens.map(([src, alt]) => <img key={src} src={src} alt={alt} loading="lazy" />)}
+              {p.mobility.screens.map(([src, alt]) => <img key={src} src={src} alt={alt} />)}
             </div>
           </article>
         </div>

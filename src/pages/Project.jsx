@@ -60,7 +60,7 @@ export default function Project() {
         </div>
 
         {x.screens && x.video && (
-          <div className="shots">{x.screens.map(([src, alt]) => <img key={src} src={src} alt={alt} loading="lazy" />)}</div>
+          <div className="shots">{x.screens.map(([src, alt]) => <img key={src} src={src} alt={alt} />)}</div>
         )}
       </div>
 

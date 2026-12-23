@@ -1,15 +1,15 @@
-import inspectionsHome from './media/inspections-home.jpg'
-import inspectionsQueue from './media/inspections-queue.jpg'
-import mobilityLanding from './media/mobility-landing.jpg'
-import mobilityDashboard from './media/mobility-dashboard.jpg'
-import sip from './media/sip-of-silk.jpg'
-import okonani from './media/okonani.jpg'
-import atlas from './media/atlas.jpg'
-import meadow from './media/windswept-meadow.jpg'
-import ruins from './media/windswept-ruins.jpg'
-import skills from './media/windswept-skills.jpg'
+import inspectionsHome from './media/inspections-home.webp'
+import inspectionsQueue from './media/inspections-queue.webp'
+import mobilityLanding from './media/mobility-landing.webp'
+import mobilityDashboard from './media/mobility-dashboard.webp'
+import sip from './media/sip-of-silk.webp'
+import okonani from './media/okonani.webp'
+import atlas from './media/atlas.webp'
+import meadow from './media/windswept-meadow.webp'
+import ruins from './media/windswept-ruins.webp'
+import skills from './media/windswept-skills.webp'
 import footage from './media/windswept.mp4'
-import poster from './media/windswept-poster.jpg'
+import poster from './media/windswept-poster.webp'
 
 export const projects = [
   {
@@ -37,8 +37,14 @@ export const projects = [
       ['Background', [
         'The client runs SAP and the warehouse runs Mantis WMS. Orders, shipments, and stock levels had to match in both systems.',
       ]],
-      ['Work', [
-        'I developed most of the inbound APIs and the outbound inventory movement service. Data access, validation, and processing code was the same across the interfaces, so I moved it into NuGet packages and deployed them to Azure.',
+      ['Inbound APIs', [
+        'I built five of the inbound APIs: item master, purchase orders, purchase order changes, shipping orders, and kitting orders. I also extended the bill of materials API so that every update and deletion keeps a history of the earlier version.',
+      ]],
+      ['Outbound service', [
+        'I built the .NET service that sends inventory movements to SAP. It signs in with OAuth over mutual TLS, records the result of every message, and has a test mode that writes the message to a file instead of sending it.',
+      ]],
+      ['Shared validation', [
+        'The APIs share a validation library I wrote. It checks the JSON schema, unknown fields, required fields, and field lengths, and returns the problems it finds to the sender. The length and required rules are read from the data models, so each rule is defined once.',
       ]],
       ['Order changes', [
         'The client can add, change, or remove lines on a purchase order after sending it. The change process applies each update by line and in timestamp order, and archives the previous version of the order first.',
@@ -171,6 +177,9 @@ export const projects = [
       ['Planning', [
         'A dashboard for kitting and outbound orders, and a carrier appointment report with Excel export.',
       ]],
+      ['Configuration', [
+        'Blazor pages for maintaining device firmware settings and client order mappings, with access limited by user.',
+      ]],
       ['Shipping', [
         'Cartonization and ZPL label printing, with label printer and RF gun integrations.',
       ]],
@@ -187,7 +196,7 @@ export const projects = [
     where: 'Premier LogiTech',
     years: '2026',
     role: 'Primary developer',
-    stack: ['React', 'TypeScript', 'ASP.NET Core', 'SQL Server', 'Mantine', 'IIS'],
+    stack: ['React', 'TypeScript', 'ASP.NET Core', 'SQL Server', 'Mantine', 'NuGet', 'IIS'],
     intro:
       'A React and ASP.NET Core app for asset tagging and kitting computers. Operators scan devices at their stations while supervisors follow progress live and review the work before it updates the WMS.',
     diagram: {
@@ -211,7 +220,10 @@ export const projects = [
         'A database check stops two supervisors from submitting at the same time. If some devices fail to update, they are grouped by reason and can be retried.',
       ]],
       ['Access', [
-        'Users sign in with their Windows accounts, with separate operator, supervisor, and administrator roles. The back end is covered by unit tests.',
+        'Users sign in with their Windows accounts, with separate operator, supervisor, and administrator roles. The back end has more than 250 automated tests.',
+      ]],
+      ['Shared package', [
+        'Stock lookups, pallet and carton moves, and label printing are kept in an internal NuGet package published to Azure Artifacts. I wrote most of it, and the inventory counting app uses it too.',
       ]],
     ],
   },

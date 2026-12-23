@@ -25,7 +25,7 @@ export default function Clip({ src, poster, label }) {
 
   return (
     <div className="clip">
-      <video ref={video} src={src} poster={poster} muted loop playsInline preload="none" aria-label={label}
+      <video ref={video} src={src} poster={poster} muted loop playsInline preload="auto" aria-label={label}
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <button type="button" onClick={toggle}>{playing ? 'Pause' : 'Play'}</button>
     </div>
