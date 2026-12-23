@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/resume", "destination": "/Ali_Siddiqui_Resume.pdf" },
+    { "source": "/((?!assets/|.*\\..*).*)", "destination": "/index.html" }
+  ]
+}

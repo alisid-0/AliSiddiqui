@@ -1,0 +1,286 @@
+import inspectionsHome from './media/inspections-home.jpg'
+import inspectionsQueue from './media/inspections-queue.jpg'
+import mobilityLanding from './media/mobility-landing.jpg'
+import mobilityDashboard from './media/mobility-dashboard.jpg'
+import sip from './media/sip-of-silk.jpg'
+import okonani from './media/okonani.jpg'
+import atlas from './media/atlas.jpg'
+import meadow from './media/windswept-meadow.jpg'
+import ruins from './media/windswept-ruins.jpg'
+import skills from './media/windswept-skills.jpg'
+import footage from './media/windswept.mp4'
+import poster from './media/windswept-poster.jpg'
+
+export const projects = [
+  {
+    slug: 'partner-apis',
+    floor: 'systems',
+    title: 'SAP integration APIs',
+    name: 'SAP integration APIs',
+    where: 'Premier LogiTech',
+    years: '2025 to 2026',
+    role: 'Sole developer',
+    stack: ['ASP.NET Core', '.NET services', 'SQL Server', 'mTLS', 'OAuth', 'NuGet', 'Azure'],
+    intro:
+      "ASP.NET Core APIs and .NET services that exchange purchase orders, advance ship notices, deliveries, and inventory movements with a Fortune 500 client's SAP system.",
+    diagram: {
+      label: 'Message flow',
+      steps: [
+        ['Authentication', 'Mutual TLS certificates and OAuth tokens.'],
+        ['Validation', 'Each message is checked against the agreed JSON schema.'],
+        ['Storage', 'Valid messages are saved to SQL Server. Invalid ones are rejected with an error.'],
+        ['Processing', 'Stored procedures and scheduled jobs load the orders into the WMS.'],
+        ['Outbound', '.NET services send inventory movements back to the client.'],
+      ],
+    },
+    sections: [
+      ['Background', [
+        'The client runs SAP and the warehouse runs Mantis WMS. Orders, shipments, and stock levels had to match in both systems.',
+      ]],
+      ['Work', [
+        'I developed the inbound APIs and the outbound .NET services. Data access, validation, and processing code was the same across the interfaces, so I moved it into NuGet packages and deployed them to Azure.',
+      ]],
+      ['Order changes', [
+        'The client can add, change, or remove lines on a purchase order after sending it. The change process applies each update by line and in timestamp order, and archives the previous version of the order first.',
+      ]],
+    ],
+  },
+  {
+    slug: 'reports',
+    floor: 'systems',
+    title: 'Production reporting optimization',
+    name: 'Production reporting',
+    where: 'Premier LogiTech',
+    years: '2025 to 2026',
+    role: 'Developer',
+    stack: ['T-SQL', 'SQL Server', 'SSRS', 'VisualCron', 'PowerShell'],
+    intro:
+      'Performance tuning for the SQL Server and SSRS reports used in inventory, billing, kitting, and repair operations. In some cases the rewritten queries ran more than 100 times faster.',
+    diagram: { label: 'Example: restructuring an invoicing report' },
+    sections: [
+      ['Background', [
+        'Many production reports were built on wide views that joined several databases. They had become slow as the data grew.',
+      ]],
+      ['Optimization', [
+        'I used execution plans and I/O statistics to find the expensive steps. Common fixes were querying base tables instead of wide views, removing unused joins, correcting data type mismatches that caused table scans, and loading intermediate results into indexed temp tables.',
+      ]],
+      ['Scheduling and delivery', [
+        'I also built new reports and automated their delivery. VisualCron jobs and PowerShell scripts generate the files and send them on a schedule.',
+      ]],
+    ],
+  },
+  {
+    slug: 'kitting',
+    floor: 'warehouse',
+    title: 'Kitting web app',
+    name: 'Kitting web app',
+    where: 'Premier LogiTech',
+    years: '2025 to 2026',
+    role: 'Sole developer',
+    stack: ['Blazor', 'ASP.NET Core', 'EF Core', 'SQL Server', 'VisualCron', 'PowerShell'],
+    intro:
+      "A Blazor web app that ran kitting, dekitting, and goods movements for the company's biggest client, a Fortune 500 company. Six production lines used it.",
+    diagram: {
+      label: 'Kitting process',
+      steps: [
+        ['Scan', 'The operator scans the device and its components.'],
+        ['Validate', 'The app checks the serial numbers and links them as one kit.'],
+        ['Stage', 'The order is held in SQL Server until all of its kits are complete.'],
+        ['Post', 'Scheduled jobs and .NET services create the goods movement.'],
+        ['Update', 'The WMS and SAP inventory are updated.'],
+      ],
+    },
+    sections: [
+      ['Background', [
+        'A kit combines a device, its components, and its packaging into one new inventory item. Both the WMS and the client\'s SAP system need a record of that change, down to the serial number.',
+      ]],
+      ['Work', [
+        'I built the web app, the database, and the pipeline behind it: the kitting and dekitting screens, the SQL Server procedures that turn completed kits into SAP goods movements, and the .NET services and VisualCron jobs that send them.',
+      ]],
+      ['Order processing', [
+        'An order is only sent once every kit on it is staged. Orders are locked during processing so that two jobs cannot pick up the same one.',
+      ]],
+    ],
+  },
+  {
+    slug: 'warehouse-tools',
+    floor: 'warehouse',
+    title: 'Warehouse operations tools',
+    name: 'Warehouse operations tools',
+    where: 'Premier LogiTech',
+    years: '2025 to 2026',
+    role: 'Developer',
+    stack: ['React', 'Blazor', 'ASP.NET Core', 'SQL Server', 'Active Directory', 'ZPL', 'Claude skills'],
+    intro:
+      'Internal applications for client setup, inventory, quality inspection, cartonization, and label printing, integrated with the warehouse management system.',
+    diagram: {
+      label: 'Where each tool is used (illustrative layout)',
+      steps: [
+        ['Setup', 'React app for new clients, items, and orders.'],
+        ['Moves', 'Pallet and stock movements with RF guns.'],
+        ['Counts', 'Cycle counting and inventory reconciliation.'],
+        ['Quality', 'Blazor app for sampling and inspecting units.'],
+        ['Packing', 'Cartonization and ZPL label printing.'],
+      ],
+    },
+    sections: [
+      ['Client setup', [
+        'A React app integrated with the WMS for setting up new clients and items, creating orders, and recording inventory movements.',
+      ]],
+      ['Quality inspection', [
+        'A Blazor app for a second Fortune 500 client. It includes Active Directory sign-in, configurable sampling rates, failure codes, and work order locking.',
+      ]],
+      ['Inventory and shipping', [
+        'Tools for cycle counting, inventory reconciliation, cartonization, and pallet and stock movements, with label printer and RF gun integrations.',
+      ]],
+      ['Documentation', [
+        'I set up the company documentation vault in Obsidian and SharePoint, and wrote Claude skills that let employees search it through the Microsoft 365 connector.',
+      ]],
+    ],
+  },
+  {
+    slug: 'inspections',
+    floor: 'vehicles',
+    title: 'Vehicle inspection app',
+    name: 'Vehicle inspection app',
+    where: 'Upstream Inspections',
+    years: '2023 to 2025',
+    role: 'Sole developer',
+    stack: ['React Native', 'Expo', '.NET MAUI', 'SQLite', 'Azure Functions', 'Azure Blob Storage', 'SQL Server', 'Power BI'],
+    intro:
+      'An iOS and Android app for vehicle inspectors, with full offline support. Daily inspections increased by 25% after it was introduced.',
+    phones: [
+      [inspectionsHome, 'Home screen of the inspections app, showing one incomplete and five pending inspections'],
+      [inspectionsQueue, 'Queue of pending vehicle inspections with a search box'],
+    ],
+    note: 'VINs and customer names are covered.',
+    diagram: {
+      label: 'Offline inspection and sync',
+      steps: [
+        ['VIN lookup', 'Fills in the year, make, model, and trim.'],
+        ['Inspection', 'Damage, tires, keys, paint, and OBD2 codes.'],
+        ['Photos', 'Guided photos and a walkaround video.'],
+        ['Local storage', 'The inspection is saved on the phone.'],
+        ['Sync', 'Data and compressed photos upload once the phone is online.'],
+      ],
+    },
+    sections: [
+      ['Background', [
+        'Inspectors often work in lots with poor reception, so the app could not depend on a connection.',
+      ]],
+      ['Work', [
+        'I built the mobile app, the database, and the Azure services that receive each inspection. The app includes biometric login, VIN lookup, GPS tracking, guided photo and video capture, and OBD2 diagnostics.',
+      ]],
+      ['Offline sync', [
+        'Inspections are stored on the phone in SQLite and marked as in progress, waiting to sync, or sent. Local data is kept until the server confirms the upload.',
+      ]],
+      ['Reporting and deployment', [
+        'I also optimized the SQL Server procedures behind the company\'s reports, built Power BI dashboards, added role-based access control, and set up CI/CD pipelines in Azure DevOps.',
+      ]],
+    ],
+  },
+  {
+    slug: 'mobility',
+    floor: 'vehicles',
+    title: 'Dealer diagnostics platform',
+    name: 'Dealer diagnostics platform',
+    where: 'Upstream Inspections',
+    years: '2025',
+    role: 'Sole developer',
+    stack: ['React', 'Tailwind CSS', 'Node.js', 'Vercel'],
+    intro:
+      'A web platform where car dealers run vehicle diagnostics from an OBD2 scanner and produce battery health certificates and condition reports.',
+    screens: [
+      [mobilityLanding, 'Landing page of Upstream Mobility with a hand holding an OBD2 scanner'],
+      [mobilityDashboard, 'Admin dashboard with report counts, top users, and recent vehicle reports'],
+    ],
+    sections: [
+      ['Features', [
+        'Diagnostic scans, mileage checks against the VIN, battery health tests for electric vehicles, and removal of personal data stored in the car.',
+      ]],
+      ['Work', [
+        'I built the public site, the dealer dashboards, invoicing, and PDF certificates, with separate access for dealers, managers, and admins.',
+      ]],
+    ],
+  },
+  {
+    slug: 'okonani',
+    short: 'Online store with an admin panel and Stripe checkout.',
+    title: 'Okonani online store',
+    name: 'Okonani',
+    where: 'Client work',
+    years: '2026',
+    role: 'Developer',
+    stack: ['TypeScript', 'React', 'Firebase', 'Cloud Functions', 'Stripe'],
+    intro: 'An online store for stickers and charms, built for a client, with an admin panel and Stripe checkout.',
+    screens: [[okonani, 'Okonani home page with a hand-drawn character and the words welcome to my shop']],
+    links: [['Visit the store', 'https://okonani.com'], ['Source on GitHub', 'https://github.com/alisid-0/okonani']],
+    sections: [
+      ['Work', [
+        'I built the storefront, cart, checkout, and admin panel. Product and price changes made in the admin panel sync to Stripe automatically.',
+      ]],
+    ],
+  },
+  {
+    slug: 'sip-of-silk',
+    short: 'Website and menu management for a coffee brand.',
+    title: 'Sip of Silk website and admin',
+    name: 'Sip of Silk',
+    where: 'Contract work',
+    years: '2025',
+    role: 'Developer',
+    stack: ['React', 'Firebase Functions', 'Firestore'],
+    intro: 'A website and admin system for a coffee brand.',
+    screens: [[sip, 'Sip of Silk home page over a photo of coffee, candles, and red embroidered fabric']],
+    sections: [
+      ['Work', [
+        'I built the public site, menu management, user authentication, and order analytics on Firebase.',
+      ]],
+    ],
+  },
+  {
+    slug: 'atlas',
+    short: 'Voice assistant for Windows, with desktop and mobile apps.',
+    title: 'Atlas voice assistant',
+    name: 'Atlas',
+    where: 'Personal project',
+    years: '2025',
+    role: 'Developer',
+    stack: ['Electron', 'React Native', 'Node.js', 'Gemini', 'Azure Speech'],
+    intro: 'A voice assistant that controls a Windows PC from a desktop or mobile app.',
+    screens: [[atlas, 'Atlas desktop app with quick actions and an empty conversation']],
+    links: [['Source on GitHub', 'https://github.com/alisid-0/ATLAS-WIN']],
+    sections: [
+      ['How it works', [
+        'Common commands are matched directly. Other requests go to Gemini, which selects the command to run. A local Node.js server carries out the action on the PC.',
+      ]],
+    ],
+  },
+  {
+    slug: 'windswept',
+    short: 'Action-adventure game in Unreal Engine 5.',
+    title: 'Windswept',
+    name: 'Windswept',
+    where: 'Personal project',
+    years: 'In development',
+    role: 'Developer',
+    stack: ['Unreal Engine 5', 'C++', 'Blueprints', 'HLSL'],
+    intro: 'An action-adventure game in Unreal Engine 5 with a custom painterly shader.',
+    video: [footage, poster],
+    screens: [
+      [ruins, 'Stone ruins with an arch against tall cliffs, in a painted style'],
+      [skills, 'Skill tree menu with combat, mobility, and attribute branches'],
+      [meadow, 'A meadow with purple flowers, pines, and misty mountains'],
+    ],
+    sections: [
+      ['Rendering', [
+        'The painted look is a post-process Kuwahara filter written in HLSL. It smooths small areas of color and keeps edges sharp.',
+      ]],
+      ['Gameplay', [
+        'Sword combat with combos, an unlockable dodge roll, and a skill tree.',
+      ]],
+    ],
+  },
+]
+
+export const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]))

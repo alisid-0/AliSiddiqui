@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
-export default defineConfig({
+// `vite build --mode preview` makes a copy that runs from any folder.
+export default defineConfig(({ mode }) => ({
+  base: mode === 'preview' ? './' : '/',
   plugins: [react()],
-  assetsInclude: ['**/*.PNG']
-})
+}))

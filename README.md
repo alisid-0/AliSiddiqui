@@ -1,8 +1,12 @@
-# React + Vite
+# ali-sid.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio site. Vite, React, React Router, and three.js.
 
-Currently, two official plugins are available:
+    npm install
+    npm run dev
+    npm run build
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- `src/projects.js` holds all the project copy. Add an entry and it gets its own page at `/work/<slug>`.
+- `src/scene/floors.js` is the 3D scene on the home page.
+- `src/links.js` has the email, social links, and resume path. To update the resume, replace `public/Ali_Siddiqui_Resume.pdf` and keep the file name. It is served at `/resume`.
+- `vercel.json` sends every route to the app, so links to project pages work when opened directly.
