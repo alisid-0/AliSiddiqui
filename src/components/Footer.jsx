@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="wrap contact">
         <div>
           <h2>Contact</h2>
-          <p>I'm available for full-time roles in .NET and back-end development or front-end and mobile development.</p>
+          <p>I'm open to full-time software roles, including full-stack, back-end, front-end, and mobile.</p>
           <ul className="links">
             <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
             <li><a href={links.github}>GitHub</a></li>
