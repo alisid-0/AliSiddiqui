@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import row from '../media/floors-row.webp'
+import stack from '../media/floors-stack.webp'
 
 const FLOORS = [
   ['systems', 'Systems', 'SAP integration and reporting'],
@@ -12,6 +14,7 @@ export default function Hero() {
   const canvas = useRef(null)
   const scene = useRef(null)
   const [ready, setReady] = useState(false)
+  const [flat, setFlat] = useState(false)
   const [over, setOver] = useState(null)
 
   useEffect(() => {
@@ -24,7 +27,7 @@ export default function Hero() {
         scene.current = createFloors(canvas.current, { still, onHover: setOver, onPick: (i) => goTo(FLOORS[i][0]) })
         setReady(true)
       })
-      .catch(() => { /* No WebGL: the links below still lead everywhere. */ })
+      .catch(() => { if (!gone) setFlat(true) }) // No WebGL: show a still picture.
     return () => {
       gone = true
       scene.current?.stop()
@@ -38,7 +41,9 @@ export default function Hero() {
         <h1>Ali Siddiqui</h1>
         <p>Full-stack developer working with .NET, SQL Server, React, and React Native.</p>
       </div>
-      <canvas ref={canvas} className={ready ? 'scene ready' : 'scene'} aria-hidden="true" />
+      {flat
+        ? <picture><source media="(max-width: 700px)" srcSet={stack} /><img className="scene still" src={row} alt="" /></picture>
+        : <canvas ref={canvas} className={ready ? 'scene ready' : 'scene'} aria-hidden="true" />}
       <nav className="levels" aria-label="Work by area">
         {FLOORS.map(([id, name, what], i) => (
           <a key={id} href={`#${id}`} className={over === i ? 'on' : undefined}
