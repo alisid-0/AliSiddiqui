@@ -184,7 +184,7 @@ export const projects = [
         'Cartonization and ZPL label printing, with label printer and RF gun integrations.',
       ]],
       ['Documentation', [
-        'I set up the company documentation vault in Obsidian and SharePoint, and wrote Claude skills that let employees search it through the Microsoft 365 connector.',
+        'Company documents were scattered across SharePoint and GitHub. I set up an Obsidian vault in SharePoint, migrated a large share of the older documents into it, and wrote Claude skills that let employees search it through the Microsoft 365 connector.',
       ]],
     ],
   },
