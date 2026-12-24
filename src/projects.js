@@ -59,7 +59,7 @@ export const projects = [
     where: 'Premier LogiTech',
     years: '2025 to 2026',
     role: 'Developer',
-    stack: ['T-SQL', 'SQL Server', 'SSRS', 'VisualCron', 'PowerShell'],
+    stack: ['T-SQL', 'SQL Server', 'SSRS', 'VisualCron', 'PowerShell', 'Power Automate'],
     intro:
       'Performance tuning for the SQL Server and SSRS reports used in inventory, billing, kitting, and repair operations. In some cases the rewritten queries ran more than 100 times faster.',
     diagram: { label: 'Example: restructuring an invoicing report' },
@@ -71,7 +71,7 @@ export const projects = [
         'I used execution plans and I/O statistics to find the expensive steps. Common fixes were querying base tables instead of wide views, removing unused joins, correcting data type mismatches that caused table scans, and loading intermediate results into indexed temp tables.',
       ]],
       ['Scheduling and delivery', [
-        'I also built new reports and automated their delivery. VisualCron jobs and PowerShell scripts generate the files and send them on a schedule.',
+        'I also built new reports and automated their delivery. VisualCron jobs, PowerShell scripts, and Power Automate flows generate the files and send them on a schedule.',
       ]],
     ],
   },
