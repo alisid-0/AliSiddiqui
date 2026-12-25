@@ -12,7 +12,7 @@ const skills = [
   ['Data', 'SQL Server, T-SQL, stored procedures, query tuning, SSRS, Power BI, SQLite, Firestore, MongoDB'],
   ['Front end', 'React, TypeScript, Blazor, Tailwind CSS'],
   ['Mobile and desktop', 'React Native, Expo, .NET MAUI, Electron'],
-  ['Cloud and automation', 'Azure Functions, Blob Storage, Azure DevOps, Firebase, Vercel, IIS, PowerShell, VisualCron, Power Automate, CI/CD, Claude skills'],
+  ['Cloud and automation', 'Azure Functions, Blob Storage, Azure DevOps, Firebase, Vercel, IIS, GitHub Actions, PowerShell, VisualCron, Power Automate, CI/CD, Claude skills'],
   ['Warehouse', 'Mantis WMS, SAP integration, ZPL labels, RF guns'],
 ]
 
@@ -62,12 +62,13 @@ export default function Home() {
       <div id="work" />
 
       <section id="systems" className="level systems">
-        <Opening image={sys} title="Systems" text="API integrations and production reporting for a third-party logistics company." />
+        <Opening image={sys} title="Systems" text="API integrations, production reporting, and deployment for a third-party logistics company." />
         <div className="wrap">
           <Lead x={p['partner-apis']} />
           <Diagram project={p['partner-apis']} />
           <Lead x={p.reports} />
           <Diagram project={p.reports} />
+          <Lead x={p['deployment-pipeline']} />
           <Lead x={p['data-pipelines']} />
         </div>
       </section>

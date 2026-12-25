@@ -76,6 +76,26 @@ export const projects = [
     ],
   },
   {
+    slug: 'deployment-pipeline',
+    floor: 'systems',
+    title: 'Deployment pipeline',
+    name: 'Deployment pipeline',
+    where: 'Premier LogiTech',
+    years: '2026',
+    role: 'Lead developer',
+    stack: ['GitHub Actions', 'IIS', 'Scheduled jobs'],
+    intro:
+      "An automated pipeline that replaced folder deploys for the company's internal apps.",
+    sections: [
+      ['Background', [
+        'Apps were deployed by publishing files straight to folders on the servers. I pushed for a change and led it.',
+      ]],
+      ['How it works', [
+        'The pipeline starts in GitHub Actions. Scheduled jobs, rather than GitHub runners, move the files to network shares on the test and production servers. The IIS app pools are then stopped and restarted.',
+      ]],
+    ],
+  },
+  {
     slug: 'data-pipelines',
     floor: 'systems',
     title: 'Freight and device data pipelines',
